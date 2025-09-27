@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Playa Serena - Check-in Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Encabezado */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 150px;
+            height: 80px;
+            background-color: #008080;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 1.2rem;
+        }
+
+        .hotel-title {
+            margin-left: 20px;
+        }
+
+        .hotel-title h1 {
+            color: #008080;
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .hotel-title p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Iconos de servicios */
+        .services-icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .service-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .service-icon {
+            font-size: 1.8rem;
+            color: #008080;
+            margin-bottom: 5px;
+        }
+
+        .service-text {
+            font-size: 0.85rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Sección hero con imagen de fondo */
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                              url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+        }
+
+        /* Contenido principal */
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        .form-section {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .info-section {
+            flex: 1;
+            min-width: 250px;
+            background: #f0f8ff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos del formulario */
+        .form-section h2 {
+            color: #008080;
+            margin-bottom: 10px;
+        }
+
+        .form-section p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #008080;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 128, 128, 0.3);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .btn-submit {
+            background-color: #008080;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #006666;
+        }
+
+        .btn-export {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-export:hover {
+            background-color: #218838;
+        }
+
+        /* Estilos de la sección de información */
+        .info-section h3 {
+            color: #008080;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .info-section ul {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+
+        .info-section li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #ddd;
+        }
+
+        .contact-info, .data-section {
+            background: white;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info h3, .data-section h3 {
+            border-bottom: none;
+            margin-bottom: 10px;
+        }
+
+        /* Estilos para la lista de reservas */
+        .reserva-item {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .reserva-item p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-sections {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            color: #008080;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .footer-section ul {
+            list-style-type: none;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #008080;
+        }
+
+        /* Redes sociales */
+        .social-media {
+            margin: 20px 0;
+        }
+
+        .social-title {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #444;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .facebook:hover {
+            background-color: #3b5998;
+        }
+
+        .instagram:hover {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .twitter:hover {
+            background-color: #1da1f2;
+        }
+
+        .whatsapp:hover {
+            background-color: #25d366;
+        }
+
+        .youtube:hover {
+            background-color: #ff0000;
+        }
+
+        .tripadvisor:hover {
+            background-color: #00af87;
+        }
+
+        .copyright {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .services-icons {
+                gap: 15px;
+            }
+            
+            .service-icon {
+                font-size: 1.5rem;
+            }
+            
+            .service-text {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-section {
+                margin-bottom: 15px;
+            }
+            
+            .hotel-title {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            .services-icons {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 20px;
+                margin-top: 15px;
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-section, .info-section {
+                flex: 1 1 100%;
+            }
+            
+            .footer-sections {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .social-icons {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-icons {
+                gap: 10px;
+            }
+            
+            .service-item {
+                min-width: 70px;
+            }
+            
+            .service-icon {
+                font-size: 1.3rem;
+            }
+            
+            .service-text {
+                font-size: 0.75rem;
+            }
+            
+            .social-icons {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            
+            .social-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado con imagen de hotel y logo -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo">
+                    HOTEL SERENA
+                </div>
+                <div class="hotel-title">
+                    <h1>Hotel Playa Serena</h1>
+                    <p>Experiencia única frente al mar</p>
+                </div>
+            </div>
+            
+            <!-- Iconos de servicios -->
+            <div class="services-icons">
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <div class="service-text">Piscina Infinity</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="service-text">Restaurantes</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="service-text">Spa</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <div class="service-text">Suites</div>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-binoculars"></i>
+                    </div>
+                    <div class="service-text">Vistas al Mar</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección principal con imagen de fondo -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Bienvenido al Hotel Playa Serena</h2>
+            <p>Disfrute de una estadía inolvidable frente al mar</p>
+        </div>
+    </section>
+
+    <!-- Formulario de check-in/check-out -->
+    <main class="container">
+        <section class="form-section">
+            <h2>Check-in / Check-out Online</h2>
+            <p>Complete el siguiente formulario para agilizar su llegada al hotel</p>
+            
+            <form id="checkin-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="documento">Número de documento:</label>
+                    <input type="text" id="documento" name="documento" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkin">Fecha de check-in:</label>
+                        <input type="date" id="checkin" name="checkin" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkout">Fecha de check-out:</label>
+                        <input type="date" id="checkout" name="checkout" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adultos">Número de adultos:</label>
+                        <select id="adultos" name="adultos" required>
+                            <option value="">Seleccione</option>
+                            <option value="1">1 adulto</option>
+                            <option value="2">2 adultos</option>
+                            <option value="3">3 adultos</option>
+                            <option value="4">4 adultos</option>
+                            <option value="5">5 adultos</option>
+                            <option value="6">Más de 5 adultos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ninos">Número de niños:</label>
+                        <select id="ninos" name="ninos" required>
+                            <option value="0">0 niños</option>
+                            <option value="1">1 niño</option>
+                            <option value="2">2 niños</option>
+                            <option value="3">3 niños</option>
+                            <option value="4">4 niños</option>
+                            <option value="5">Más de 4 niños</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="habitacion">Tipo de habitación:</label>
+                    <select id="habitacion" name="habitacion" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="individual">Habitación Individual</option>
+                        <option value="doble">Habitación Doble</option>
+                        <option value="triple">Habitación Triple</option>
+                        <option value="familiar">Habitación Familiar</option>
+                        <option value="suite">Suite</option>
+                        <option value="suite-premium">Suite Premium con Vista al Mar</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comentarios">Comentarios o solicitudes especiales:</label>
+                    <textarea id="comentarios" name="comentarios" rows="4" placeholder="Ej: Cuna adicional, dieta especial, etc."></textarea>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="terminos" name="terminos" required>
+                    <label for="terminos">Acepto los términos y condiciones del hotel</label>
+                </div>
+                
+                <button type="submit" class="btn-submit">Enviar Solicitud y Descargar Excel</button>
+            </form>
+        </section>
+        
+        <!-- Información adicional -->
+        <aside class="info-section">
+            <h3>Información importante</h3>
+            <ul>
+                <li>Check-in: A partir de las 15:00 horas</li>
+                <li>Check-out: Hasta las 12:00 horas</li>
+                <li>Se requiere documento de identidad válido</li>
+                <li>Tarjeta de crédito para garantía de reserva</li>
+                <li>Política de cancelación: 48 horas antes</li>
+                <li>Niños menores de 12 años se consideran niños</li>
+                <li>Máximo 4 personas por habitación estándar</li>
+            </ul>
+            
+            <div class="contact-info">
+                <h3>Contacto</h3>
+                <p>📞 +1 234 567 890</p>
+                <p>✉️ info@hotelplayaserena.com</p>
+                <p>📍 Playa Serena, Costa del Sol</p>
+            </div>
+            
+            <!-- Sección para mostrar datos guardados -->
+            <div class="data-section">
+                <h3>Reservas Recientes</h3>
+                <div id="reservas-list">
+                    <p>No hay reservas registradas aún.</p>
+                </div>
+                <button id="export-all-btn" class="btn-export" style="display:none;">Exportar Todas las Reservas a Excel</button>
+            </div>
+        </aside>
+    </main>
+    
+    <!-- Pie de página con redes sociales -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-sections">
+                <div class="footer-section">
+                    <h3>Hotel Playa Serena</h3>
+                    <p>Disfrute de una experiencia única frente al mar en nuestras instalaciones de lujo.</p>
+                    <p>📍 Playa Serena, Costa del Sol</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Habitaciones</a></li>
+                        <li><a href="#">Servicios</a></li>
+                        <li><a href="#">Galería</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📞 +1 234 567 890</p>
+                    <p>✉️ info@hotelplayaserena.com</p>
+                    <p>🕒 Recepción 24/7</p>
+                </div>
+            </div>
+            
+            <!-- Redes sociales -->
+            <div class="social-media">
+                <h4 class="social-title">Síguenos en redes sociales</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-icon instagram" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon twitter" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-icon whatsapp" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-icon youtube" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="social-icon tripadvisor" aria-label="TripAdvisor">
+                        <i class="fab fa-tripadvisor"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Hotel Playa Serena. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Array para almacenar todas las reservas
+        let reservas = JSON.parse(localStorage.getItem('reservasHotel')) || [];
+
+        // Validación del formulario
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('checkin-form');
+            const exportAllBtn = document.getElementById('export-all-btn');
+            
+            // Mostrar u ocultar el botón de exportar todas las reservas
+            if (reservas.length > 0) {
+                exportAllBtn.style.display = 'block';
+                actualizarListaReservas();
+            }
+            
+            // Establecer fecha mínima como hoy para check-in
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkin').setAttribute('min', today);
+            
+            // Actualizar fecha mínima de check-out cuando cambia check-in
+            document.getElementById('checkin').addEventListener('change', function() {
+                const checkinDate = this.value;
+                document.getElementById('checkout').setAttribute('min', checkinDate);
+                
+                // Si la fecha de check-out es anterior a la nueva fecha de check-in, resetearla
+                if (document.getElementById('checkout').value < checkinDate) {
+                    document.getElementById('checkout').value = '';
+                }
+            });
+            
+            // Validar número de huéspedes según el tipo de habitación
+            function validarHuespedes() {
+                const adultos = parseInt(document.getElementById('adultos').value) || 0;
+                const ninos = parseInt(document.getElementById('ninos').value) || 0;
+                const habitacion = document.getElementById('habitacion').value;
+                const totalHuespedes = adultos + ninos;
+                
+                // Límites por tipo de habitación
+                const limites = {
+                    'individual': 1,
+                    'doble': 2,
+                    'triple': 3,
+                    'familiar': 5,
+                    'suite': 3,
+                    'suite-premium': 4
+                };
+                
+                if (habitacion && limites[habitacion] && totalHuespedes > limites[habitacion]) {
+                    alert(`La habitación ${habitacion} tiene un límite de ${limites[habitacion]} huéspedes. Por favor, seleccione una habitación más grande o ajuste el número de huéspedes.`);
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            // Actualizar opciones de habitación según número de huéspedes
+            function actualizarOpcionesHabitacion() {
+                const adultos = parseInt(document.getElementById('adultos').value) || 0;
+                const ninos = parseInt(document.getElementById('ninos').value) || 0;
+                const totalHuespedes = adultos + ninos;
+                const habitacionSelect = document.getElementById('habitacion');
+                
+                // Habilitar/deshabilitar opciones según capacidad
+                for (let option of habitacionSelect.options) {
+                    if (option.value) {
+                        const limites = {
+                            'individual': 1,
+                            'doble': 2,
+                            'triple': 3,
+                            'familiar': 5,
+                            'suite': 3,
+                            'suite-premium': 4
+                        };
+                        
+                        if (limites[option.value] && totalHuespedes > limites[option.value]) {
+                            option.disabled = true;
+                            if (habitacionSelect.value === option.value) {
+                                habitacionSelect.value = '';
+                            }
+                        } else {
+                            option.disabled = false;
+                        }
+                    }
+                }
+            }
+            
+            // Escuchar cambios en número de adultos y niños
+            document.getElementById('adultos').addEventListener('change', actualizarOpcionesHabitacion);
+            document.getElementById('ninos').addEventListener('change', actualizarOpcionesHabitacion);
+            
+            // Función para exportar datos a Excel
+            function exportarAExcel(datos, nombreArchivo) {
+                try {
+                    // Verificar que tenemos datos
+                    if (!datos || datos.length === 0) {
+                        console.error('No hay datos para exportar');
+                        return;
+                    }
+                    
+                    // Preparar los datos para Excel
+                    const datosParaExcel = datos.map(reserva => ({
+                        'Nombre': reserva.nombre,
+                        'Email': reserva.email,
+                        'Teléfono': reserva.telefono,
+                        'Documento': reserva.documento,
+                        'Check-in': reserva.checkin,
+                        'Check-out': reserva.checkout,
+                        'Adultos': reserva.adultos,
+                        'Niños': reserva.ninos,
+                        'Habitación': reserva.habitacion,
+                        'Comentarios': reserva.comentarios,
+                        'Fecha de Registro': reserva.fechaRegistro
+                    }));
+                    
+                    // Crear una hoja de trabajo
+                    const ws = XLSX.utils.json_to_sheet(datosParaExcel);
+                    
+                    // Ajustar el ancho de las columnas
+                    const columnWidths = [
+                        { wch: 20 }, // Nombre
+                        { wch: 25 }, // Email
+                        { wch: 15 }, // Teléfono
+                        { wch: 15 }, // Documento
+                        { wch: 12 }, // Check-in
+                        { wch: 12 }, // Check-out
+                        { wch: 8 },  // Adultos
+                        { wch: 8 },  // Niños
+                        { wch: 20 }, // Habitación
+                        { wch: 30 }, // Comentarios
+                        { wch: 20 }  // Fecha de Registro
+                    ];
+                    ws['!cols'] = columnWidths;
+                    
+                    // Crear un libro de trabajo y agregar la hoja
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, "Reservas");
+                    
+                    // Generar el archivo Excel y descargarlo
+                    XLSX.writeFile(wb, `${nombreArchivo}.xlsx`);
+                    
+                    console.log('Archivo Excel generado correctamente');
+                } catch (error) {
+                    console.error('Error al generar el archivo Excel:', error);
+                    // Fallback: ofrecer descarga como CSV
+                    descargarComoCSV(datos, nombreArchivo);
+                }
+            }
+            
+            // Función de respaldo para descargar como CSV
+            function descargarComoCSV(datos, nombreArchivo) {
+                if (!datos || datos.length === 0) return;
+                
+                const headers = ['Nombre', 'Email', 'Teléfono', 'Documento', 'Check-in', 'Check-out', 'Adultos', 'Niños', 'Habitación', 'Comentarios', 'Fecha de Registro'];
+                const csvContent = [
+                    headers.join(','),
+                    ...datos.map(reserva => [
+                        `"${reserva.nombre}"`,
+                        `"${reserva.email}"`,
+                        `"${reserva.telefono}"`,
+                        `"${reserva.documento}"`,
+                        `"${reserva.checkin}"`,
+                        `"${reserva.checkout}"`,
+                        `"${reserva.adultos}"`,
+                        `"${reserva.ninos}"`,
+                        `"${reserva.habitacion}"`,
+                        `"${reserva.comentarios}"`,
+                        `"${reserva.fechaRegistro}"`
+                    ].join(','))
+                ].join('\n');
+                
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                
+                link.setAttribute('href', url);
+                link.setAttribute('download', `${nombreArchivo}.csv`);
+                link.style.visibility = 'hidden';
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+            
+            // Función para actualizar la lista de reservas en la interfaz
+            function actualizarListaReservas() {
+                const reservasList = document.getElementById('reservas-list');
+                
+                if (reservas.length === 0) {
+                    reservasList.innerHTML = '<p>No hay reservas registradas aún.</p>';
+                    exportAllBtn.style.display = 'none';
+                    return;
+                }
+                
+                let html = '';
+                reservas.slice(-5).reverse().forEach((reserva, index) => {
+                    html += `
+                        <div class="reserva-item">
+                            <p><strong>${reserva.nombre}</strong></p>
+                            <p>Check-in: ${reserva.checkin} | Check-out: ${reserva.checkout}</p>
+                            <p>Habitación: ${reserva.habitacion} | Huéspedes: ${reserva.adultos} adultos, ${reserva.ninos} niños</p>
+                        </div>
+                    `;
+                });
+                
+                reservasList.innerHTML = html;
+                exportAllBtn.style.display = 'block';
+            }
+            
+            // Manejar el envío del formulario
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validar que la fecha de check-out sea posterior al check-in
+                const checkin = new Date(document.getElementById('checkin').value);
+                const checkout = new Date(document.getElementById('checkout').value);
+                
+                if (checkout <= checkin) {
+                    alert('La fecha de check-out debe ser posterior a la fecha de check-in');
+                    return;
+                }
+                
+                // Validar número de huéspedes
+                const adultos = parseInt(document.getElementById('adultos').value);
+                if (adultos < 1) {
+                    alert('Debe haber al menos 1 adulto en la reserva');
+                    return;
+                }
+                
+                // Validar compatibilidad de huéspedes con habitación
+                if (!validarHuespedes()) {
+                    return;
+                }
+                
+                // Validar que se acepten los términos y condiciones
+                if (!document.getElementById('terminos').checked) {
+                    alert('Debe aceptar los términos y condiciones para continuar');
+                    return;
+                }
+                
+                // Recopilar datos del formulario
+                const formData = {
+                    nombre: document.getElementById('nombre').value,
+                    email: document.getElementById('email').value,
+                    telefono: document.getElementById('telefono').value,
+                    documento: document.getElementById('documento').value,
+                    checkin: document.getElementById('checkin').value,
+                    checkout: document.getElementById('checkout').value,
+                    adultos: document.getElementById('adultos').value,
+                    ninos: document.getElementById('ninos').value,
+                    habitacion: document.getElementById('habitacion').value,
+                    comentarios: document.getElementById('comentarios').value,
+                    fechaRegistro: new Date().toLocaleString('es-ES')
+                };
+                
+                // Agregar a la lista de reservas
+                reservas.push(formData);
+                
+                // Guardar en localStorage
+                localStorage.setItem('reservasHotel', JSON.stringify(reservas));
+                
+                // Mostrar mensaje de éxito
+                alert(`¡Solicitud enviada con éxito!\n\nResumen:\n- ${formData.adultos} adulto(s)\n- ${formData.ninos} niño(s)\n\nRecibirá un correo de confirmación en breve.`);
+                
+                // Exportar esta reserva individual a Excel
+                setTimeout(() => {
+                    exportarAExcel([formData], `Reserva_${formData.nombre.replace(/\s+/g, '_')}_${new Date().getTime()}`);
+                }, 500);
+                
+                // Actualizar la lista de reservas en la interfaz
+                actualizarListaReservas();
+                
+                // Resetear el formulario
+                form.reset();
+                
+                // También resetear la fecha mínima de check-out
+                document.getElementById('checkout').removeAttribute('min');
+            });
+            
+            // Manejar la exportación de todas las reservas
+            exportAllBtn.addEventListener('click', function() {
+                if (reservas.length > 0) {
+                    exportarAExcel(reservas, `Todas_las_Reservas_${new Date().getTime()}`);
+                }
+            });
+            
+            // Mejorar la experiencia de usuario con validación en tiempo real
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() === '' && this.hasAttribute('required')) {
+                        this.style.borderColor = 'red';
+                    } else {
+                        this.style.borderColor = '#ddd';
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                    this.style.borderColor = '#ddd';
+                });
+            });
+            
+            // Inicializar la validación de opciones de habitación
+            actualizarOpcionesHabitacion();
+        });
+    </script>
+</body>
+</html>
