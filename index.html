@@ -29,7 +29,7 @@
 
         /* Encabezado */
         header {
-            background-color: #fff;
+            background-color: #07013c;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             position: sticky;
             top: 0;
@@ -53,16 +53,13 @@
         }
 
         .logo {
-            width: 150px;
-            height: 80px;
-            background-color: #008080;
-            color: white;
+            width: 200px;
+            height: 100px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
             border-radius: 5px;
-            font-size: 1.2rem;
+            overflow: hidden;
         }
 
         .hotel-title {
@@ -70,13 +67,13 @@
         }
 
         .hotel-title h1 {
-            color: #008080;
-            font-size: 2rem;
+            color: #ffffff;
+            font-size: 3rem;
             margin-bottom: 5px;
         }
 
         .hotel-title p {
-            color: #666;
+            color: #ffffff;
             font-size: 1rem;
         }
 
@@ -95,20 +92,20 @@
 
         .service-icon {
             font-size: 1.8rem;
-            color: #008080;
+            color: #ffffff;
             margin-bottom: 5px;
         }
 
         .service-text {
             font-size: 0.85rem;
-            color: #555;
+            color: #ffffff;
             font-weight: 500;
         }
 
         /* Sección hero con imagen de fondo */
         .hero {
             background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                              url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+                              url('/img/hotel_solmar2.JPG'); /* Cambia esta ruta por la de tu imagen */
             background-size: cover;
             background-position: center;
             height: 400px;
@@ -118,14 +115,13 @@
             text-align: center;
             color: white;
         }
-
         .hero-content h2 {
-            font-size: 2.5rem;
+            font-size: 4rem;
             margin-bottom: 15px;
         }
 
         .hero-content p {
-            font-size: 1.2rem;
+            font-size: 2rem;
         }
 
         /* Contenido principal */
@@ -295,8 +291,8 @@
 
         /* Pie de página */
         footer {
-            background-color: #333;
-            color: white;
+            background-color: #07013c;
+            color: rgb(255, 255, 255);
             text-align: center;
             padding: 30px 0 20px;
             margin-top: 40px;
@@ -322,7 +318,7 @@
         }
 
         .footer-section h3 {
-            color: #008080;
+            color: #ffffff;
             margin-bottom: 15px;
             font-size: 1.2rem;
         }
@@ -509,12 +505,12 @@
     <header>
         <div class="header-container">
             <div class="logo-section">
-                <div class="logo">
-                    HOTEL SERENA
+                <div img class="logo">
+                    <img src="/img/logo_Hotel.JPG"  height="100px" width="200px" alt="Logo Solmar">
                 </div>
                 <div class="hotel-title">
-                    <h1>Hotel Playa Serena</h1>
-                    <p>Experiencia única frente al mar</p>
+                    <h1> Solmar </h1>
+                    <p>Hotel & Resorts</p>
                 </div>
             </div>
             
@@ -557,8 +553,8 @@
     <!-- Sección principal con imagen de fondo -->
     <section class="hero">
         <div class="hero-content">
-            <h2>Bienvenido al Hotel Playa Serena</h2>
-            <p>Disfrute de una estadía inolvidable frente al mar</p>
+            <h2>Solmar Hotels & Resorts</h2>
+            <p>Descubre el Paraíso en Cabo San Lucas</p>
         </div>
     </section>
 
@@ -651,7 +647,7 @@
                     <label for="terminos">Acepto los términos y condiciones del hotel</label>
                 </div>
                 
-                <button type="submit" class="btn-submit">Enviar Solicitud y Descargar Excel</button>
+                <button type="submit" class="btn-submit">Enviar Solicitud </button>
             </form>
         </section>
         
@@ -670,9 +666,9 @@
             
             <div class="contact-info">
                 <h3>Contacto</h3>
-                <p>📞 +1 234 567 890</p>
-                <p>✉️ info@hotelplayaserena.com</p>
-                <p>📍 Playa Serena, Costa del Sol</p>
+                <p>📞 +1 877 2446926</p>
+                <p>✉️ reservations@solmar.com</p>
+                <p>📍 Avenida Solmar #1 Col. Centro Cabo San Lucas, BCS C.P. 23450 México</p>
             </div>
             
             <!-- Sección para mostrar datos guardados -->
@@ -691,19 +687,19 @@
         <div class="footer-content">
             <div class="footer-sections">
                 <div class="footer-section">
-                    <h3>Hotel Playa Serena</h3>
+                    <h3>Hotel Solmar</h3>
                     <p>Disfrute de una experiencia única frente al mar en nuestras instalaciones de lujo.</p>
-                    <p>📍 Playa Serena, Costa del Sol</p>
+                    <p>📍 Avenida Solmar #1 Col. Centro Cabo San Lucas, BCS C.P. 23450 México</p>
                 </div>
                 
                 <div class="footer-section">
                     <h3>Enlaces Rápidos</h3>
                     <ul>
-                        <li><a href="#">Inicio</a></li>
-                        <li><a href="#">Habitaciones</a></li>
-                        <li><a href="#">Servicios</a></li>
-                        <li><a href="#">Galería</a></li>
                         <li><a href="#">Contacto</a></li>
+                        <li><a href="#">Mapa del sitio</a></li>
+                        <li><a href="#">Política de privacidad</a></li>
+                        <li><a href="#">Fundación</a></li>
+                        <li><a href="#">Blog</a></li>
                     </ul>
                 </div>
                 
@@ -741,7 +737,7 @@
             </div>
             
             <div class="copyright">
-                <p>&copy; 2023 Hotel Playa Serena. Todos los derechos reservados.</p>
+                <p>&copy; 2023 Hotel Solmar. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
